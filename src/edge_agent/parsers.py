@@ -13,11 +13,18 @@ def _kv_fields(parts: list[str]) -> dict[str, str]:
 
 def parse_optidist_line(line: str) -> dict[str, str]:
     parts = [p.strip() for p in line.split(",")]
+    if len(parts) < 2 or parts[0].upper() != "EVENT":
+        return {}
+
     payload = _kv_fields(parts[2:])
 
     event_name = parts[1].lower()
     if event_name == "first_drop":
-        event_name = "first_drop_detected"
+        return {
+            "event_name": "first_drop_detected",
+            "run_id": payload.get("run", ""),
+            "time_s": payload.get("time_s", ""),
+        }
 
     return {
         "event_name": event_name,
@@ -27,13 +34,23 @@ def parse_optidist_line(line: str) -> dict[str, str]:
 
 def parse_dma_line(line: str) -> dict[str, str | float]:
     parts = [p.strip() for p in line.split(",")]
-    payload = _kv_fields(parts[1:])
+    if len(parts) < 2 or parts[0].upper() != "DMA":
+        return {}
 
+    payload = _kv_fields(parts[1:])
     variable = "density"
-    value = float(payload[variable])
+    raw_value = payload.get(variable)
+    if raw_value is None:
+        return {}
+
+    try:
+        value = float(raw_value)
+    except ValueError:
+        return {}
 
     return {
         "variable": variable,
         "value": value,
+        "unit": "g/cm3",
         "run_id": payload.get("run", ""),
     }
