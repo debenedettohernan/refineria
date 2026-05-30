@@ -12,4 +12,4 @@ def test_required_paths_exist():
         "tests",
     ]
     for p in required:
-        assert Path(p).exists(), f"Missing required path: {p}"
+        assert Path(p).is_dir(), f"Missing required directory: {p}"
