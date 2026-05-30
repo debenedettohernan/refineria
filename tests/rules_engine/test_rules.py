@@ -6,7 +6,10 @@ def test_ibp_over_15_min_for_gasoil_includes_norm_deviation():
 
     alerts = evaluate_run_state(state)
 
-    assert any(alert["event_name"] == "norm_deviation" for alert in alerts)
+    assert any(
+        alert["event_name"] == "norm_deviation" and alert["severity"] == "P2"
+        for alert in alerts
+    )
 
 
 def test_max_temp_reached_without_last_drop_includes_p1_alarm():
