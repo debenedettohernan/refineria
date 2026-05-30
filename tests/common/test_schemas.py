@@ -40,7 +40,7 @@ def test_event_record_severity_allows_only_p1_p2_p3():
         timestamp_utc="2026-05-30T12:00:00Z",
         equipment_id="eq-123",
         run_id="run-42",
-        event_name="overheat",
+        event_name="first_drop_detected",
         severity="P2",
     )
 
@@ -49,6 +49,6 @@ def test_event_record_severity_allows_only_p1_p2_p3():
             timestamp_utc="2026-05-30T12:00:00Z",
             equipment_id="eq-123",
             run_id="run-42",
-            event_name="overheat",
+            event_name="first_drop_detected",
             severity="P0",
         )
