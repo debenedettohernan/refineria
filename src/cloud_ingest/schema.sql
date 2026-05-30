@@ -7,5 +7,5 @@ CREATE TABLE IF NOT EXISTS telemetry_points (
   variable TEXT NOT NULL,
   value DOUBLE PRECISION NOT NULL,
   unit TEXT NOT NULL,
-  ingestion_id TEXT NOT NULL
+  ingestion_id TEXT NOT NULL UNIQUE
 );
