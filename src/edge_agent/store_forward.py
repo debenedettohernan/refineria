@@ -17,20 +17,22 @@ else:
 class FileQueue:
     def __init__(self, path: str) -> None:
         self.path = Path(path)
+        self.lock_path = self.path.with_suffix(self.path.suffix + ".lock")
 
     def enqueue(self, item: dict[str, Any]) -> None:
         self.path.parent.mkdir(parents=True, exist_ok=True)
-        with self.path.open("a", encoding="utf-8") as f:
-            f.write(json.dumps(item) + "\n")
+        self.lock_path.parent.mkdir(parents=True, exist_ok=True)
+        with self.lock_path.open("a+", encoding="utf-8") as lock_file:
+            with _lock_file(lock_file):
+                with self.path.open("a", encoding="utf-8") as f:
+                    f.write(json.dumps(item) + "\n")
 
     def dequeue(self) -> dict[str, Any] | None:
         if not self.path.exists():
             return None
 
-        lock_path = self.path.with_suffix(self.path.suffix + ".lock")
-        lock_path.parent.mkdir(parents=True, exist_ok=True)
-
-        with lock_path.open("a+", encoding="utf-8") as lock_file:
+        self.lock_path.parent.mkdir(parents=True, exist_ok=True)
+        with self.lock_path.open("a+", encoding="utf-8") as lock_file:
             with _lock_file(lock_file):
                 with self.path.open("r", encoding="utf-8") as f:
                     lines = f.readlines()
