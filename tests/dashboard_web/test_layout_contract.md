@@ -1,0 +1,5 @@
+- [x] Renderiza fila superior de KPIs (>= 4 tarjetas)
+- [x] Renderiza 2 gauges de temperatura
+- [x] Renderiza panel lateral de alarmas activas
+- [x] Renderiza tendencia de velocidad e IBP en vista corrida actual
+- [x] Respeta tema oscuro con acento amarillo

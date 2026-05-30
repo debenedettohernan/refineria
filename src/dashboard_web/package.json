@@ -1,0 +1,9 @@
+{
+  "name": "dashboard-web",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "test:contract": "node scripts/contract-check.mjs"
+  }
+}
