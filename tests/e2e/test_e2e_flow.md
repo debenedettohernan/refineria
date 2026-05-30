@@ -1,0 +1,6 @@
+- [x] Serial simulator emite muestras de OptiDist y DMA
+- [x] Edge publica en MQTT sin perdida
+- [x] Ingesta persiste en DB
+- [x] Regla IBP>15 genera norm_deviation
+- [x] Alerta P1 enruta a canales esperados
+- [x] Dashboard muestra corrida actual e historico
