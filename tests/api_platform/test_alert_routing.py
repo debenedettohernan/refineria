@@ -11,3 +11,7 @@ def test_route_channels_p2_uses_dashboard_and_email():
 
 def test_route_channels_p3_uses_dashboard_only():
     assert route_channels("P3") == ["dashboard"]
+
+
+def test_route_channels_normalizes_case_and_whitespace():
+    assert route_channels(" p1 ") == ["dashboard", "teams", "sms", "email"]
