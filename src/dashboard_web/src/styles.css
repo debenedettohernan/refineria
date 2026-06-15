@@ -57,9 +57,45 @@ body {
   color: var(--text);
 }
 
+.tab-list {
+  display: grid;
+  gap: 8px;
+}
+
+button {
+  border: 0;
+  border-radius: 8px;
+  color: var(--text);
+  cursor: pointer;
+  font: inherit;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.tab-button {
+  width: 100%;
+  padding: 10px 12px;
+  background: #282b2f;
+  border: 1px solid #454a50;
+  text-align: left;
+}
+
+.tab-button.active,
+.tab-button:hover {
+  background: #3f4247;
+  color: var(--accent);
+}
+
 .main-col {
   display: grid;
   gap: 14px;
+}
+
+.demo-main {
+  align-content: start;
 }
 
 .kpi-row {
@@ -182,6 +218,204 @@ body {
   background: #30435f;
 }
 
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.primary-button,
+.secondary-button,
+.small-button,
+.danger-button {
+  min-height: 36px;
+  padding: 8px 12px;
+  border: 1px solid #50565d;
+}
+
+.primary-button {
+  background: var(--accent);
+  color: #242629;
+  font-weight: 700;
+}
+
+.secondary-button,
+.small-button {
+  background: #3a3e43;
+}
+
+.danger-button {
+  background: #6c2b2b;
+}
+
+.demo-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(320px, 0.8fr);
+  gap: 14px;
+}
+
+.machine-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 12px;
+}
+
+.machine-card,
+.history-panel,
+.empty-panel {
+  background: var(--panel);
+  border: 1px solid #454a50;
+  border-radius: 8px;
+  padding: 14px;
+}
+
+.machine-card {
+  border-top: 4px solid #6e757e;
+}
+
+.machine-card.status-running {
+  border-top-color: #60b47d;
+}
+
+.machine-card.status-warning {
+  border-top-color: var(--accent);
+}
+
+.machine-card.status-error {
+  border-top-color: #d35d5d;
+}
+
+.machine-card.status-completed {
+  border-top-color: #7ba7d9;
+}
+
+.machine-card-head,
+.section-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.machine-type,
+.section-head p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.machine-name,
+.section-head h2 {
+  margin: 4px 0 0;
+}
+
+.status-pill,
+.event-type {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #2a2d31;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.reading-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 10px;
+  margin: 14px 0;
+}
+
+.reading-list dt {
+  color: var(--muted);
+}
+
+.reading-list dd {
+  margin: 0;
+  text-align: right;
+  font-weight: 700;
+}
+
+.progress-shell {
+  position: relative;
+  height: 24px;
+  overflow: hidden;
+  background: #25282c;
+  border: 1px solid #4a5057;
+  border-radius: 8px;
+}
+
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #b88719, var(--accent));
+  transition: width 200ms ease;
+}
+
+.progress-label {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #f7f3df;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.machine-result {
+  min-height: 42px;
+  color: var(--muted);
+}
+
+.machine-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.event-list {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+  max-height: 560px;
+  overflow: auto;
+}
+
+.event-row {
+  display: grid;
+  grid-template-columns: 115px 1fr auto;
+  gap: 6px 10px;
+  padding: 10px;
+  background: #2b2e32;
+  border-left: 4px solid #555c64;
+  border-radius: 8px;
+}
+
+.event-row time {
+  color: var(--muted);
+}
+
+.event-row p {
+  grid-column: 2 / 4;
+  margin: 0;
+  color: var(--muted);
+}
+
+.event-warning_detected {
+  border-left-color: var(--accent);
+}
+
+.event-error_simulated {
+  border-left-color: #d35d5d;
+}
+
+.event-test_completed {
+  border-left-color: #7ba7d9;
+}
+
 @media (max-width: 1024px) {
   .dashboard-shell {
     grid-template-columns: 1fr;
@@ -192,5 +426,14 @@ body {
   .gauge-row,
   .trends-row {
     grid-template-columns: 1fr;
+  }
+  .demo-grid {
+    grid-template-columns: 1fr;
+  }
+  .event-row {
+    grid-template-columns: 1fr;
+  }
+  .event-row p {
+    grid-column: auto;
   }
 }

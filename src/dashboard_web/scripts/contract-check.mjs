@@ -3,13 +3,18 @@ import { join } from "node:path";
 
 const base = process.cwd();
 const app = readFileSync(join(base, "src", "App.tsx"), "utf8");
+const main = readFileSync(join(base, "src", "main.tsx"), "utf8");
+const storage = readFileSync(join(base, "src", "demo", "storage.ts"), "utf8");
 const styles = readFileSync(join(base, "src", "styles.css"), "utf8");
 
 const checks = [
-  ["kpi count", (app.match(/KpiCard\(/g) || []).length >= 4],
-  ["gauge count", (app.match(/GaugePanel\(/g) || []).length >= 2],
-  ["alarm panel", app.includes("Alarmas activas")],
-  ["trend views", app.includes("Velocidad de destilacion") && app.includes("IBP y punto final")],
+  ["add distiller action", app.includes("Agregar destilador")],
+  ["add densimeter action", app.includes("Agregar densimetro")],
+  ["history view", app.includes("Historial / Eventos")],
+  ["manual test controls", app.includes("Iniciar") && app.includes("Pausar") && app.includes("Finalizar")],
+  ["safe app mount", !main.includes("innerHTML") && main.includes("mountDemoApp")],
+  ["local storage persistence", storage.includes("localStorage")],
+  ["machine cards", styles.includes(".machine-card") && styles.includes(".status-pill")],
   ["dark yellow theme", styles.includes("--bg: #242629") && styles.includes("--accent: #f2be22")],
 ];
 

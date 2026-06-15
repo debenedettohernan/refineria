@@ -1,7 +1,7 @@
 import "./styles.css";
-import App from "./App";
+import mountDemoApp from "./App";
 
 const root = document.getElementById("root");
 if (root) {
-  root.innerHTML = App();
+  mountDemoApp(root);
 }
